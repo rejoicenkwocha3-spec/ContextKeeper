@@ -1,0 +1,33 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-inter: 'Inter Variable'; --font-mono: 'DM Mono'; }
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink antialiased font-sans; font-feature-settings: 'ss01', 'cv11'; }
+::selection { background: #CBB2FF; }
+
+@layer components {
+  .frame { @apply mx-auto w-full max-w-[1280px] border-x border-line; }
+  .eyebrow { @apply font-mono text-[12px] uppercase tracking-[0.04em] text-ink/80; }
+  .h1 { @apply text-[44px] leading-[1.04] tracking-[-0.04em] font-medium sm:text-[64px] lg:text-[76px]; }
+  .h2 { @apply text-[34px] leading-[1.08] tracking-[-0.035em] font-medium sm:text-[46px] lg:text-[56px]; }
+  .h3 { @apply text-[22px] leading-tight tracking-[-0.02em] font-medium sm:text-[26px]; }
+  .lead { @apply text-[17px] leading-[1.6] text-ink/70 sm:text-[19px]; }
+  .btn { @apply inline-flex h-11 items-center justify-center gap-2 px-5 font-mono text-[13px] uppercase tracking-[0.03em] transition-all duration-200 disabled:opacity-50; }
+  .btn-dark { @apply bg-dark text-white hover:bg-lav-600; }
+  .btn-light { @apply border border-ink/20 bg-white text-ink hover:border-ink hover:bg-lav-200/50; }
+  .btn-lav { @apply bg-lav-300 text-dark hover:bg-lav-400; }
+  .card { @apply border border-line bg-white; }
+  .input { @apply h-11 w-full border border-ink/15 bg-white px-3 text-[15px] outline-none transition-colors placeholder:text-mute focus:border-lav-600; }
+  .dots { background-image: radial-gradient(rgba(48,48,59,.14) 1px, transparent 1px); background-size: 8px 8px; }
+  .dots-dark { background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 6px 6px; }
+  .label { @apply mb-1.5 block font-mono text-[11px] uppercase tracking-[0.04em] text-mute; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bar { from { width: 0 } to { width: 100% } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } }
